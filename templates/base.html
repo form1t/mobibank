@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#0b1020">
+    <title>{{ title }} — MobiBank</title>
+    <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="app-shell">
+    <header class="topbar">
+        <a class="brand" href="/app/dashboard">
+            <span class="brand-mark">₽</span>
+            <span class="brand-text"><b>MobiBank</b><small>банк в кармане</small></span>
+        </a>
+        <button class="icon-btn" id="themeToggle" type="button" title="Сменить тему" aria-label="Сменить тему">☾</button>
+    </header>
+
+    <main class="content" data-page="{{ page }}">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% if show_nav %}
+    <nav class="bottom-nav" aria-label="Основная навигация">
+        <a href="/app/dashboard" data-nav="dashboard"><span>⌂</span>Главная</a>
+        <a href="/app/accounts" data-nav="accounts"><span>▤</span>Счета</a>
+        <a href="/app/history" data-nav="history"><span>◷</span>История</a>
+        <a href="/app/credits" data-nav="credits"><span>％</span>Кредиты</a>
+        <a href="/app/profile" data-nav="profile"><span>◉</span>Профиль</a>
+    </nav>
+    {% endif %}
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

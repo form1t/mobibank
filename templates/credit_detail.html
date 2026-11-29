@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div id="creditRoot" data-id="{{ credit_id }}">
+    <div class="page-head"><div><p class="eyebrow">Договор</p><h1>Кредит №<span id="creditNumber">—</span></h1></div></div>
+
+    <div class="list" id="creditInfo"><div class="skeleton">Загружаем кредит…</div></div>
+
+    <section class="card form-card" id="repayCard">
+        <h2>Погашение</h2>
+        <div class="hint-card">Остаток: <b id="creditRemaining">—</b></div>
+        <div id="error" class="error hidden"></div>
+        <form id="repayForm" class="form">
+            <label>Сумма платежа (пусто — полное погашение)
+                <input id="repayAmount" type="number" min="0.01" step="0.01" placeholder="Остаток целиком">
+            </label>
+            <button class="primary wide" type="submit">Погасить</button>
+        </form>
+    </section>
+
+    <div class="section-head"><h2>График платежей</h2></div>
+    <section class="card"><div class="schedule" id="schedule"><div class="skeleton">Загружаем график…</div></div></section>
+</div>
+{% endblock %}

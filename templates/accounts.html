@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">Управление</p><h1>Счета</h1></div></div>
+
+<div class="list" id="accountList"><div class="skeleton">Загружаем счета…</div></div>
+
+<section class="card form-card" style="margin-top:16px">
+    <h2>Открыть новый счёт</h2>
+    <div id="error" class="error hidden"></div>
+    <form id="createAccountForm" class="form">
+        <label>Валюта
+            <select id="currency">
+                <option value="RUB">RUB — рубль</option>
+                <option value="USD">USD — доллар</option>
+                <option value="EUR">EUR — евро</option>
+                <option value="KZT">KZT — тенге</option>
+            </select>
+        </label>
+        <button class="primary wide" type="submit">Открыть счёт</button>
+    </form>
+</section>
+
+<div class="sheet hidden" id="accountSheet">
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet-body">
+        <div class="section-head"><h2>Детали счёта</h2><button class="icon-btn" type="button" data-close>✕</button></div>
+        <div id="accountDetail"></div>
+    </div>
+</div>
+{% endblock %}

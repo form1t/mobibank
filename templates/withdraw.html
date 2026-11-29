@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">Операция</p><h1>Снятие</h1></div></div>
+
+<section class="card form-card">
+    <div class="hint-card">Доступный баланс: <b id="accountBalance">—</b></div>
+    <div id="error" class="error hidden"></div>
+    <form id="withdrawForm" class="form">
+        <label>Счёт списания
+            <select id="accountId" required></select>
+        </label>
+        <label>Сумма
+            <input id="amount" type="number" min="0.01" step="0.01" required placeholder="0.00">
+        </label>
+        <button class="primary wide" type="submit">Снять со счёта</button>
+    </form>
+</section>
+{% endblock %}

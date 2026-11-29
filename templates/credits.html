@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+    <div><p class="eyebrow">Заём</p><h1>Кредиты</h1></div>
+    <a class="round-add" href="/app/credits/apply" title="Заявка на кредит">＋</a>
+</div>
+
+<div class="list" id="creditList"><div class="skeleton">Загружаем кредиты…</div></div>
+
+<a class="primary wide cta" href="/app/credits/apply">Оформить кредит</a>
+{% endblock %}

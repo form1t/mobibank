@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">Отчёт</p><h1>История операций</h1></div></div>
+
+<section class="card filter-card">
+    <form id="filterForm" class="filter-grid">
+        <label>Тип
+            <select id="type">
+                <option value="">Все</option>
+                <option value="deposit">Пополнение</option>
+                <option value="withdraw">Снятие</option>
+                <option value="transfer">Перевод</option>
+            </select>
+        </label>
+        <label>С даты
+            <input id="dateFrom" type="date">
+        </label>
+        <label>По дату
+            <input id="dateTo" type="date">
+        </label>
+        <label>Сумма от
+            <input id="minAmount" type="number" min="0" step="0.01" placeholder="0.00">
+        </label>
+        <label>Сумма до
+            <input id="maxAmount" type="number" min="0" step="0.01" placeholder="0.00">
+        </label>
+        <button class="primary wide" type="submit">Применить фильтры</button>
+    </form>
+</section>
+
+<div class="list" id="historyList"><div class="skeleton">Загружаем историю…</div></div>
+{% endblock %}

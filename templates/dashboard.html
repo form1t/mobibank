@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+    <div><p class="eyebrow">Ваш банк</p><h1 id="greeting">Здравствуйте</h1></div>
+    <span class="head-avatar">₽</span>
+</div>
+
+<section class="balance-card">
+    <div class="balance-top"><span>Общий баланс</span><span class="balance-badge">LIVE</span></div>
+    <div class="balance-value" id="totalBalance">—</div>
+    <small id="balanceNote">по всем вашим счетам</small>
+</section>
+
+<div class="quick-actions">
+    <a href="/app/deposit"><span class="quick-icon">↓</span>Пополнить</a>
+    <a href="/app/withdraw"><span class="quick-icon">↑</span>Снять</a>
+    <a href="/app/transfer"><span class="quick-icon">↗</span>Перевод</a>
+    <a href="/app/history"><span class="quick-icon">◷</span>История</a>
+</div>
+
+<div class="section-head"><h2>Мои счета</h2><a href="/app/accounts">Все →</a></div>
+<div class="list" id="accountList"><div class="skeleton">Загружаем счета…</div></div>
+
+<div class="section-head"><h2>Последние операции</h2><a href="/app/history">Все →</a></div>
+<div class="list" id="recentList"><div class="skeleton">Загружаем операции…</div></div>
+
+<section class="card hidden" id="creditSummary"></section>
+{% endblock %}

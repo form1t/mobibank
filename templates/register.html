@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth-hero">
+    <div class="auth-logo">₽</div>
+    <h1>Откройте счёт онлайн</h1>
+    <p>Пара минут — и ваш банк всегда с вами</p>
+</section>
+
+<section class="card form-card">
+    <div id="error" class="error hidden"></div>
+    <form id="registerForm" class="form">
+        <label>ФИО
+            <input id="fullName" type="text" required minlength="2" maxlength="120" placeholder="Иван Иванов" autocomplete="name">
+        </label>
+        <label>Email
+            <input id="email" type="email" required autocomplete="email" placeholder="you@example.com">
+        </label>
+        <label>Телефон
+            <input id="phone" type="tel" required placeholder="+79991234567" autocomplete="tel">
+        </label>
+        <label>Пароль
+            <span class="password-wrap">
+                <input id="password" type="password" required minlength="8" placeholder="минимум 8 символов" autocomplete="new-password">
+                <button class="eye" id="eye" type="button" aria-label="Показать пароль" title="Показать пароль">◉</button>
+            </span>
+        </label>
+        <label>Подтверждение пароля
+            <span class="password-wrap">
+                <input id="confirm" type="password" required minlength="8" placeholder="повторите пароль" autocomplete="new-password">
+                <button class="eye" id="eyeConfirm" type="button" aria-label="Показать пароль" title="Показать пароль">◉</button>
+            </span>
+        </label>
+        <button class="primary wide" type="submit">Создать аккаунт</button>
+    </form>
+    <p class="center muted small">Уже есть аккаунт? <a href="/login">Войти</a></p>
+</section>
+{% endblock %}

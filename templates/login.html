@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth-hero">
+    <div class="auth-logo">₽</div>
+    <h1>С возвращением</h1>
+    <p>Войдите, чтобы управлять счетами и кредитами</p>
+</section>
+
+<section class="card form-card">
+    <div id="error" class="error hidden"></div>
+    <form id="loginForm" class="form">
+        <label>Email
+            <input id="email" type="email" required autocomplete="email" placeholder="you@example.com">
+        </label>
+        <label>Пароль
+            <span class="password-wrap">
+                <input id="password" type="password" required minlength="8" autocomplete="current-password" placeholder="••••••••">
+                <button class="eye" id="eye" type="button" aria-label="Показать пароль" title="Показать пароль">◉</button>
+            </span>
+        </label>
+        <button class="primary wide" type="submit">Войти</button>
+    </form>
+    <button class="ghost wide" id="demoBtn" type="button">Войти как демо-пользователь</button>
+    <p class="center muted small">Нет аккаунта? <a href="/register">Зарегистрироваться</a></p>
+</section>
+{% endblock %}

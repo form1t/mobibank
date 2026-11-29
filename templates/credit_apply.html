@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">Новый заём</p><h1>Заявка на кредит</h1></div></div>
+
+<section class="card calc-card">
+    <small>Ежемесячный платёж</small>
+    <div class="balance-value" id="monthlyPayment">—</div>
+    <small id="calcNote">Выберите сумму и срок</small>
+</section>
+
+<section class="card form-card">
+    <div id="error" class="error hidden"></div>
+    <form id="creditForm" class="form">
+        <label>Сумма кредита
+            <input id="amount" type="number" min="1000" step="1000" required value="100000">
+        </label>
+        <label>Срок
+            <select id="term">
+                <option value="3">3 месяца · 12%</option>
+                <option value="6">6 месяцев · 13.5%</option>
+                <option value="12" selected>12 месяцев · 15%</option>
+                <option value="24">24 месяца · 17%</option>
+                <option value="36">36 месяцев · 18.5%</option>
+                <option value="60">60 месяцев · 21%</option>
+            </select>
+        </label>
+        <label>Счёт зачисления
+            <select id="accountId" required></select>
+        </label>
+        <button class="primary wide" type="submit">Подать заявку</button>
+    </form>
+    <p class="muted small">Деньги поступят на выбранный счёт сразу после одобрения.</p>
+</section>
+{% endblock %}

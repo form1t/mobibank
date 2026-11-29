@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">Аккаунт</p><h1>Профиль</h1></div></div>
+
+<section class="card profile-card">
+    <div class="profile-avatar">₽</div>
+    <h2 id="fullName">—</h2>
+    <p class="muted" id="email">—</p>
+    <div class="profile-rows" id="profileRows"><div class="skeleton">Загружаем данные…</div></div>
+</section>
+
+<section class="card small-card">
+    <h2>Безопасность</h2>
+    <p class="muted small">Токен JWT хранится только в этом браузере и обновляется при новом входе.</p>
+</section>
+
+<button class="ghost wide danger" id="logoutBtn" type="button">Выйти из аккаунта</button>
+{% endblock %}
